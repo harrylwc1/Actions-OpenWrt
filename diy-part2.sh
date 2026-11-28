@@ -262,17 +262,21 @@ sed -i 's/TARGET_CFLAGS +=/TARGET_CFLAGS += -Wno-error=unterminated-string-initi
 
 cd  $GITHUB_WORKSPACE/x-wrt
 
-# 修复 protobuf 在 MIPS/MIPSEL 架构下的编译报错（自动创建补丁或提前修改源码）
-if [ -f "feeds/packages/libs/protobuf/protobuf/Makefile" ]; then
-  # 1. 如果存在旧的编译缓存，先清理
-  rm -rf build_dir/target-mips*/protobuf-*
-
-  # 2. 直接在 diy-part2.sh 阶段触发解压并替换 [[clang::musttail]]
-  if grep -qE "^CONFIG_(mips|mipsel)=y" .config; then
-    make package/protobuf/prepare -j1
-    find build_dir/target-mips*/protobuf-*/src -type f -exec sed -i 's/\[\[clang::musttail\]\]//g' {} +
-  fi
-fi
+# Fix protobuf-29.5 tail-call compilation error on MIPS (GCC 15)
+mkdir -p feeds/packages/libs/protobuf/protobuf/patches
+cat << 'EOF' > feeds/packages/libs/protobuf/protobuf/patches/999-fix-mips-musttail.patch
+--- a/src/google/protobuf/port_def.inc
++++ b/src/google/protobuf/port_def.inc
+@@ -226,7 +226,7 @@
+ #ifdef PROTOBUF_TAILCALL
+ #error PROTOBUF_TAILCALL was previously defined
+ #endif
+-#if ABSL_HAVE_CPP_ATTRIBUTE(clang::musttail) && !defined(__arm__) &&  \
++#if ABSL_HAVE_CPP_ATTRIBUTE(clang::musttail) && !defined(__arm__) && !defined(__mips__) &&  \
+     !defined(_ARCH_PPC) && !defined(__wasm__) &&                      \
+     !(defined(_MSC_VER) && defined(_M_IX86)) && !defined(__i386__)
+ // Compilation fails on ARM32: b/195943306
+EOF
 
 
 exit 0
