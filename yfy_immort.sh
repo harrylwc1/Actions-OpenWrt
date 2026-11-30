@@ -190,4 +190,6 @@ rm -rf $GITHUB_WORKSPACE/x-wrt/feeds/packages/net/n2n/
 cp -rf $GITHUB_WORKSPACE/package/n2n $GITHUB_WORKSPACE/x-wrt/package/
 sed -i 's/TARGET_CFLAGS +=/TARGET_CFLAGS += -Wno-error=unterminated-string-initialization/g' $GITHUB_WORKSPACE/x-wrt/feeds/packages/net/nginx/Makefile
 
+cp $GITHUB_WORKSPACE/patches/010-lws-5.x-compat.patch  $GITHUB_WORKSPACE/x-wrt/feeds/packages/utils/ttyd/patches/
+
 exit 0
