@@ -277,6 +277,6 @@ cat << 'EOF' > feeds/packages/libs/protobuf/protobuf/patches/999-fix-mips-mustta
      !(defined(_MSC_VER) && defined(_M_IX86)) && !defined(__i386__)
  // Compilation fails on ARM32: b/195943306
 EOF
-cp $GITHUB_WORKSPACE/patches/1589.patch  $GITHUB_WORKSPACE/x-wrt/feeds/packages/utils/ttyd/patches/
+#cp $GITHUB_WORKSPACE/patches/1589.patch  $GITHUB_WORKSPACE/x-wrt/feeds/packages/utils/ttyd/patches/
 
 exit 0
