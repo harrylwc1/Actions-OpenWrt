@@ -1,0 +1,35 @@
+--- a/mcu.c	2026-11-27 16:06:52.000000000 +0800
++++ b/mcu.c	2026-12-01 20:28:14.367286092 +0800
+@@ -59,7 +59,7 @@
+ 	struct sk_buff *skb;
+ 
+ 	if (dev->mcu_ops->mcu_send_msg)
+-		return dev->mcu_ops->mcu_send_msg(dev, cmd & ~MT76_MCU_CMD_READ,
++		return dev->mcu_ops->mcu_send_msg(dev, mt76_mcu_cmd_strip(cmd),
+ 						  data, len, wait_resp);
+ 
+ 	skb = mt76_mcu_msg_alloc(dev, data, len);
+@@ -74,7 +74,7 @@
+ 				  int cmd, bool wait_resp,
+ 				  struct sk_buff **ret_skb)
+ {
+-	bool read = cmd & MT76_MCU_CMD_READ;
++	bool read = cmd >= 0 && (cmd & MT76_MCU_CMD_READ);
+ 	unsigned int retry = 0;
+ 	struct sk_buff *orig_skb = NULL;
+ 	unsigned long expires;
+--- a/mt76.h	2026-11-27 16:06:52.000000000 +0800
++++ b/mt76.h	2026-12-01 20:28:14.370286165 +0800
+@@ -281,6 +281,12 @@
+  */
+ #define MT76_MCU_CMD_READ	BIT(30)
+ 
++/* mt7603 uses negative command ids, do not mask them */
++static inline int mt76_mcu_cmd_strip(int cmd)
++{
++	return cmd < 0 ? cmd : cmd & ~MT76_MCU_CMD_READ;
++}
++
+ struct mt76_mcu_ops {
+ 	unsigned int max_retry;
+ 	u32 headroom;
