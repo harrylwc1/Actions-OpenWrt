@@ -16,8 +16,8 @@ cd x-wrt
 #git apply -R --ignore-space-change --ignore-whitespace feeds.patch
 sed -i 's/src-git-full video/#src-git-full video/g' feeds.conf.default
 sed -i 's/src-git video/#src-git video/g' feeds.conf.default
-git fetch --depth=50 origin master
-git checkout -f 648b864
+#git fetch --depth=50 origin master
+#git checkout -f 648b864
 
 #git checkout 648b864 #61de480 #6.18.60
 echo "Job name is $GITHUB_JOB"
