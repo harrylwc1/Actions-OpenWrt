@@ -278,7 +278,7 @@ cat << 'EOF' > feeds/packages/libs/protobuf/protobuf/patches/999-fix-mips-mustta
  // Compilation fails on ARM32: b/195943306
 EOF
 cp $GITHUB_WORKSPACE/patches/1589.patch  $GITHUB_WORKSPACE/x-wrt/feeds/packages/utils/ttyd/patches/
-mkdir $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/patches
-cp $GITHUB_WORKSPACE/patches/999-mt76-do-not-mask-negative-mcu-cmd.patch  $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/patches/
+#mkdir $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/patches
+#cp $GITHUB_WORKSPACE/patches/999-mt76-do-not-mask-negative-mcu-cmd.patch  $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/patches/
 
 exit 0
