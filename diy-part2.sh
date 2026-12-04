@@ -283,8 +283,8 @@ cp $GITHUB_WORKSPACE/patches/1589.patch  $GITHUB_WORKSPACE/x-wrt/feeds/packages/
 #cp $GITHUB_WORKSPACE/patches/999-mt76-do-not-mask-negative-mcu-cmd.patch  $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/patches/
 #cp $GITHUB_WORKSPACE/patches/999-mt76-do-not-mask-negative-mcu-cmd.patch  $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/patches/patches-mediatek-6.18/
 
-rm -rf $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/*
-cp $GITHUB_WORKSPACE/patches/Makefile.mt76 $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/Makefile 
+#rm -rf $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/*
+#cp $GITHUB_WORKSPACE/patches/Makefile.mt76 $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/Makefile 
  
  
 exit 0
