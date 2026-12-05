@@ -285,6 +285,6 @@ cp $GITHUB_WORKSPACE/patches/1589.patch  $GITHUB_WORKSPACE/x-wrt/feeds/packages/
 
 #rm -rf $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/*
 #cp $GITHUB_WORKSPACE/patches/Makefile.mt76 $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/Makefile 
- 
+cp $GITHUB_WORKSPACE/patches/0001-pci-mt7621-increase-init-delays.patch $GITHUB_WORKSPACE/x-wrt/target/linux/ramips/patches-6.18/ 
  
 exit 0
