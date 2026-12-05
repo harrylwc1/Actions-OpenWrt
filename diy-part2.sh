@@ -277,14 +277,16 @@ cat << 'EOF' > feeds/packages/libs/protobuf/protobuf/patches/999-fix-mips-mustta
      !(defined(_MSC_VER) && defined(_M_IX86)) && !defined(__i386__)
  // Compilation fails on ARM32: b/195943306
 EOF
+
 cp $GITHUB_WORKSPACE/patches/1589.patch  $GITHUB_WORKSPACE/x-wrt/feeds/packages/utils/ttyd/patches/
 
-#mkdir $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/patches
-#cp $GITHUB_WORKSPACE/patches/999-mt76-do-not-mask-negative-mcu-cmd.patch  $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/patches/
-#cp $GITHUB_WORKSPACE/patches/999-mt76-do-not-mask-negative-mcu-cmd.patch  $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/patches/patches-mediatek-6.18/
+mkdir $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/patches
+cp $GITHUB_WORKSPACE/patches/999-mt76-do-not-mask-negative-mcu-cmd.patch  $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/patches/
+cp $GITHUB_WORKSPACE/patches/999-mt76-do-not-mask-negative-mcu-cmd.patch  $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/patches/patches-mediatek-6.18/
 
 #rm -rf $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/*
 #cp $GITHUB_WORKSPACE/patches/Makefile.mt76 $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/Makefile 
+
 cp $GITHUB_WORKSPACE/patches/0001-pci-mt7621-increase-init-delays.patch $GITHUB_WORKSPACE/x-wrt/target/linux/ramips/patches-6.18/ 
 #cp $GITHUB_WORKSPACE/x-wrt/target/linux/mediatek/files-natflow-6.18/drivers/net/ethernet/mediatek/* $GITHUB_WORKSPACE/x-wrt/build_dir/target-mipsel_24kc_musl/linux-ramips_mt7621/linux-*/drivers/net/ethernet/mediatek/
  
