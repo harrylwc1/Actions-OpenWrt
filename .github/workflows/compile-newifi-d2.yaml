@@ -304,6 +304,8 @@ jobs:
            sudo rm -rf "$AGENT_TOOLSDIRECTORY"
            #sudo rm -rf $GITHUB_WORKSPACE/lede
            echo cpu core=$(nproc)
+           make target/linux/prepare -j4
+           cp $GITHUB_WORKSPACE/x-wrt/target/linux/mediatek/files-natflow-6.18/drivers/net/ethernet/mediatek/* $GITHUB_WORKSPACE/x-wrt/build_dir/target-mipsel_24kc_musl/linux-ramips_mt7621/linux-*/drivers/net/ethernet/mediatek/
            make -j$(nproc) 
            #||  make -j1 V=s 
 
