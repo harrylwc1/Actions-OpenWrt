@@ -1,0 +1,19 @@
+From: OpenWrt User <user@openwrt.org>
+Date: Mon, 1 Dec 2026 00:00:00 +0800
+Subject: [PATCH] pci: mt7621: add explicit msleep in init_ports
+
+The MT7603E 2.4GHz chip requires more time to become ready after PERST
+is deasserted. Ensure the delay is actually called in the init path.
+
+Signed-off-by: OpenWrt User <user@openwrt.org>
+---
+--- a/drivers/pci/controller/pcie-mt7621.c
++++ b/drivers/pci/controller/pcie-mt7621.c
+@@ -399,6 +399,7 @@ static int mt7621_pcie_init_ports(struct
+ 	}
+ 
+ 	/* De-assert PERST# */
++	msleep(INIT_PORTS_DELAY_MS);
+ 	mt7621_pcie_reset_ep_deassert(pcie);
+ 
+ 	return 0;
