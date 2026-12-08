@@ -2,19 +2,11 @@ From: OpenWrt User <user@openwrt.org>
 Date: Mon, 1 Dec 2026 00:00:00 +0800
 Subject: [PATCH] pci: mt7621: increase initialization delays
 
-This is a workaround for MT7603E (and possibly other PCIe devices)
-failing to initialize on the MT7621 platform with newer kernels.
-The firmware timeout is likely caused by insufficient delay after
-asserting the PCIe reset (PERST).
-
-Increase INIT_PORTS_DELAY_MS and PERST_DELAY_MS to give the
-endpoint devices more time to become ready.
+Increase the delays significantly to ensure older PCIe devices
+like the MT7603E have enough time to initialize.
 
 Signed-off-by: OpenWrt User <user@openwrt.org>
 ---
- drivers/pci/controller/pcie-mt7621.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
 --- a/drivers/pci/controller/pcie-mt7621.c
 +++ b/drivers/pci/controller/pcie-mt7621.c
 @@ -30,8 +30,8 @@
@@ -24,7 +16,7 @@ Signed-off-by: OpenWrt User <user@openwrt.org>
 -#define INIT_PORTS_DELAY_MS		100
 -#define PERST_DELAY_MS			100
 +#define INIT_PORTS_DELAY_MS		1000
-+#define PERST_DELAY_MS			200
++#define PERST_DELAY_MS			500
  
  /**
   * struct mt7621_pcie_port - PCIe port information
