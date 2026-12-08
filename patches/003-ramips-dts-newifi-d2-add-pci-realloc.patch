@@ -1,5 +1,5 @@
---- a/dts/mt7621_d-team_newifi-d2.dts
-+++ b/dts/mt7621_d-team_newifi-d2.dts
+--- a/target/linux/ramips/dts/mt7621_d-team_newifi-d2.dts
++++ b/target/linux/ramips/dts/mt7621_d-team_newifi-d2.dts
 @@ -27,7 +27,7 @@
  	};
  
