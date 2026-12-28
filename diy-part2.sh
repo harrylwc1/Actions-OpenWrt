@@ -263,22 +263,6 @@ sed -i 's/TARGET_CFLAGS +=/TARGET_CFLAGS += -Wno-error=unterminated-string-initi
 
 cd  $GITHUB_WORKSPACE/x-wrt
 
-# Fix protobuf-29.5 tail-call compilation error on MIPS (GCC 15)
-mkdir -p feeds/packages/libs/protobuf/protobuf/patches
-cat << 'EOF' > feeds/packages/libs/protobuf/protobuf/patches/999-fix-mips-musttail.patch
---- a/src/google/protobuf/port_def.inc
-+++ b/src/google/protobuf/port_def.inc
-@@ -226,7 +226,7 @@
- #ifdef PROTOBUF_TAILCALL
- #error PROTOBUF_TAILCALL was previously defined
- #endif
--#if ABSL_HAVE_CPP_ATTRIBUTE(clang::musttail) && !defined(__arm__) &&  \
-+#if ABSL_HAVE_CPP_ATTRIBUTE(clang::musttail) && !defined(__arm__) && !defined(__mips__) &&  \
-     !defined(_ARCH_PPC) && !defined(__wasm__) &&                      \
-     !(defined(_MSC_VER) && defined(_M_IX86)) && !defined(__i386__)
- // Compilation fails on ARM32: b/195943306
-EOF
-
 
 #mkdir $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/patches
 #cp $GITHUB_WORKSPACE/patches/999-mt76-do-not-mask-negative-mcu-cmd.patch  $GITHUB_WORKSPACE/x-wrt/package/kernel/mt76/patches/
