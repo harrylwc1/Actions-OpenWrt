@@ -17,11 +17,9 @@ git clone https://github.com/tvheadend/tvheadend.git
 cp -r $GITHUB_WORKSPACE/x-wrt/tvheadend/.git $GITHUB_WORKSPACE/x-wrt/package/tvheadend/files/
 rm -r feeds/packages/multimedia/tvheadend
 ln -s $GITHUB_WORKSPACE/lede/feeds/luci/applications/luci-app-nlbwmon $GITHUB_WORKSPACE/x-wrt/package/
-#rm $GITHUB_WORKSPACE/x-wrt/feeds/packages/lang/rust/patches/0003-bump-libc-deps-to-0.2.146.patch
 
 
 #cp $GITHUB_WORKSPACE/patches/swconfig* $GITHUB_WORKSPACE/x-wrt/target/linux/generic/files/drivers/net/phy/
-#cp $GITHUB_WORKSPACE/patches/Makefile.rust  $GITHUB_WORKSPACE/x-wrt/package/feeds/packages/rust/Makefile
 #cp $GITHUB_WORKSPACE/patches/Makefile.ruby  $GITHUB_WORKSPACE/x-wrt/feeds/packages/lang/ruby/Makefile
 #cp $GITHUB_WORKSPACE/patches/422.patch $GITHUB_WORKSPACE/patches/x-wrt/package/kernel/mwlwifi/patches/
 
@@ -66,7 +64,7 @@ git clone https://github.com/tty228/luci-app-wechatpush $GITHUB_WORKSPACE/x-wrt/
 #mkdir $GITHUB_WORKSPACE/x-wrt/package//luci-app-wechatpush/po/zh_Hant
 #/usr/bin/opencc -i $GITHUB_WORKSPACE/x-wrt/package/luci-app-wechatpush/po/zh_Hans/wechatpush.po -o $GITHUB_WORKSPACE/x-wrt/package/luci-app-wechatpush/po/zh_Hant/wechatpush.po
 #sed -i 's/zh_Hans/zh_Hant/g' $GITHUB_WORKSPACE/x-wrt/package/luci-app-wechatpush/po/zh_Hant/wechatpush.po
-sed -i 's/llvm=true/llvm=false/g' $GITHUB_WORKSPACE/x-wrt/feeds/packages/lang/rust/Makefile
+#sed -i 's/llvm=true/llvm=false/g' $GITHUB_WORKSPACE/x-wrt/feeds/packages/lang/rust/Makefile
 sed -i 's/10d7c8083482800c816d2a781bfc5b3fe5343d88c1eec2b635c64a9996310c06/7fd5a503ffaa679e35118b6b578d1d31c9529e483939015426d40073adf6e594/g' $GITHUB_WORKSPACE/x-wrt/feeds/small/shadowsocks-rust/Makefile
 cd $GITHUB_WORKSPACE/x-wrt/feeds/small/v2ray-plugin/
 rm Makefile
