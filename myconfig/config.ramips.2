@@ -44,8 +44,10 @@ CONFIG_TARGET_ramips=y
 # CONFIG_TARGET_realtek is not set
 # CONFIG_TARGET_rockchip is not set
 # CONFIG_TARGET_stm32 is not set
+# CONFIG_TARGET_exynos is not set
 # CONFIG_TARGET_sifiveu is not set
 # CONFIG_TARGET_siflower is not set
+# CONFIG_TARGET_spacemit is not set
 # CONFIG_TARGET_starfive is not set
 # CONFIG_TARGET_omap is not set
 # CONFIG_TARGET_uml is not set
@@ -96,6 +98,7 @@ CONFIG_TARGET_MULTI_PROFILE=y
 # CONFIG_TARGET_ramips_mt7620_DEVICE_dovado_tiny-ac is not set
 # CONFIG_TARGET_ramips_mt7620_DEVICE_edimax_br-6208ac-v2 is not set
 # CONFIG_TARGET_ramips_mt7620_DEVICE_edimax_br-6478ac-v2 is not set
+# CONFIG_TARGET_ramips_mt7620_DEVICE_edimax_cap300 is not set
 # CONFIG_TARGET_ramips_mt7620_DEVICE_edimax_ew-7476rpc is not set
 # CONFIG_TARGET_ramips_mt7620_DEVICE_edimax_ew-7478ac is not set
 # CONFIG_TARGET_ramips_mt7620_DEVICE_edimax_ew-7478apc is not set
@@ -250,6 +253,7 @@ CONFIG_TARGET_MULTI_PROFILE=y
 # CONFIG_TARGET_DEVICE_ramips_mt7620_DEVICE_edimax_ew-7476rpc is not set
 # CONFIG_TARGET_DEVICE_ramips_mt7620_DEVICE_edimax_ew-7478ac is not set
 # CONFIG_TARGET_DEVICE_ramips_mt7620_DEVICE_edimax_ew-7478apc is not set
+# CONFIG_TARGET_DEVICE_ramips_mt7620_DEVICE_edimax_cap300 is not set
 # CONFIG_TARGET_DEVICE_ramips_mt7620_DEVICE_elecom_wrh-300cr is not set
 # CONFIG_TARGET_DEVICE_ramips_mt7620_DEVICE_engenius_epg600 is not set
 # CONFIG_TARGET_DEVICE_ramips_mt7620_DEVICE_engenius_esr600 is not set
@@ -576,7 +580,8 @@ CONFIG_KERNEL_IPV6_SUBTREES=y
 CONFIG_KERNEL_NET_L3_MASTER_DEV=y
 # CONFIG_KERNEL_DCB is not set
 # CONFIG_KERNEL_XDP_SOCKETS is not set
-# CONFIG_KERNEL_PAGE_POOL is not set
+CONFIG_KERNEL_PAGE_POOL=y
+# CONFIG_KERNEL_PAGE_POOL_STATS is not set
 CONFIG_KERNEL_MPTCP=y
 # CONFIG_KERNEL_MPTCP_IPV6 is not set
 CONFIG_KERNEL_NF_CONNTRACK_TIMEOUT=y
@@ -680,7 +685,6 @@ CONFIG_TARGET_ROOTFS_DIR=""
 CONFIG_CCACHE=y
 CONFIG_CCACHE_DIR=""
 # CONFIG_RUST_SCCACHE is not set
-CONFIG_RUST_SCCACHE_DIR=""
 CONFIG_KERNEL_CFLAGS=""
 CONFIG_EXTERNAL_KERNEL_TREE=""
 CONFIG_KERNEL_GIT_CLONE_URI=""
@@ -735,8 +739,15 @@ CONFIG_MUSL_DISABLE_CRYPT_SIZE_HACK=y
 CONFIG_GDB=y
 # CONFIG_GDB_PYTHON is not set
 # CONFIG_RUST_TOOLCHAINOPTS is not set
+CONFIG_RUST_PREFER_DYNAMIC=y
+CONFIG_RUST_PANIC_IMMEDIATE_ABORT=y
+CONFIG_USE_CBINDGEN=y
+CONFIG_USE_CORROSION=y
 CONFIG_HAS_BPF_TOOLCHAIN=y
 # CONFIG_HAS_PREBUILT_LLVM_TOOLCHAIN is not set
+CONFIG_HOST_HAS_PREBUILT_RUST=y
+CONFIG_USE_RUST_PREBUILT=y
+CONFIG_USE_RUST_TOOLCHAIN=y
 CONFIG_USE_MUSL=y
 CONFIG_SSP_SUPPORT=y
 CONFIG_BINUTILS_VERSION_2_46=y
@@ -3141,6 +3152,7 @@ CONFIG_ZABBIX_POSTGRESQL=y
 #
 # Extra packages
 #
+# CONFIG_PACKAGE_autocore-mips is not set
 # CONFIG_PACKAGE_automount is not set
 # CONFIG_PACKAGE_ipv6helper is not set
 # CONFIG_PACKAGE_jose is not set
@@ -3215,8 +3227,14 @@ CONFIG_PACKAGE_libiwinfo-data=y
 # CONFIG_PACKAGE_bnx2-firmware is not set
 # CONFIG_PACKAGE_bnx2x-firmware is not set
 # CONFIG_PACKAGE_brcmfmac-firmware-4329-sdio is not set
+# CONFIG_PACKAGE_brcmfmac-firmware-43340-sdio is not set
+# CONFIG_PACKAGE_brcmfmac-firmware-43362-sdio is not set
 # CONFIG_PACKAGE_brcmfmac-firmware-4339-sdio is not set
 # CONFIG_PACKAGE_brcmfmac-firmware-43430a0-sdio is not set
+# CONFIG_PACKAGE_brcmfmac-firmware-4354-sdio is not set
+# CONFIG_PACKAGE_brcmfmac-firmware-4356-pcie is not set
+# CONFIG_PACKAGE_brcmfmac-firmware-4356-sdio is not set
+# CONFIG_PACKAGE_brcmfmac-firmware-43570-pcie is not set
 # CONFIG_PACKAGE_brcmfmac-firmware-43602a1-pcie is not set
 # CONFIG_PACKAGE_brcmfmac-firmware-4366b1-pcie is not set
 # CONFIG_PACKAGE_brcmfmac-firmware-4366c0-pcie is not set
@@ -3244,22 +3262,13 @@ CONFIG_PACKAGE_libiwinfo-data=y
 # CONFIG_PACKAGE_broadcom-6362-sprom is not set
 # CONFIG_PACKAGE_carl9170-firmware is not set
 # CONFIG_PACKAGE_cypress-firmware-43012-sdio is not set
-# CONFIG_PACKAGE_cypress-firmware-43340-sdio is not set
-# CONFIG_PACKAGE_cypress-firmware-43362-sdio is not set
-# CONFIG_PACKAGE_cypress-firmware-4339-sdio is not set
-# CONFIG_PACKAGE_cypress-firmware-43430-sdio is not set
 # CONFIG_PACKAGE_cypress-firmware-43439-sdio is not set
 # CONFIG_PACKAGE_cypress-firmware-43455-sdio is not set
-# CONFIG_PACKAGE_cypress-firmware-4354-sdio is not set
-# CONFIG_PACKAGE_cypress-firmware-4356-pcie is not set
-# CONFIG_PACKAGE_cypress-firmware-4356-sdio is not set
-# CONFIG_PACKAGE_cypress-firmware-43570-pcie is not set
 # CONFIG_PACKAGE_cypress-firmware-4373-pcie is not set
 # CONFIG_PACKAGE_cypress-firmware-4373-sdio is not set
 # CONFIG_PACKAGE_cypress-firmware-4373-usb is not set
 # CONFIG_PACKAGE_cypress-firmware-54591-pcie is not set
 # CONFIG_PACKAGE_cypress-firmware-54591-sdio is not set
-# CONFIG_PACKAGE_cypress-firmware-55560-pcie is not set
 # CONFIG_PACKAGE_cypress-firmware-55572-pcie is not set
 # CONFIG_PACKAGE_cypress-firmware-55572-sdio is not set
 # CONFIG_PACKAGE_cypress-nvram-4339-sdio is not set
@@ -3364,6 +3373,7 @@ CONFIG_PACKAGE_rtl8821ce-firmware=m
 CONFIG_PACKAGE_rtl8822be-firmware=m
 CONFIG_PACKAGE_rtl8822ce-firmware=m
 CONFIG_PACKAGE_rtl8851be-firmware=m
+# CONFIG_PACKAGE_rtl8851bubt-firmware is not set
 CONFIG_PACKAGE_rtl8852ae-firmware=m
 CONFIG_PACKAGE_rtl8852be-firmware=m
 CONFIG_PACKAGE_rtl8852ce-firmware=m
@@ -3636,6 +3646,7 @@ CONFIG_PACKAGE_kmod-fuse=m
 #
 # CONFIG_PACKAGE_kmod-gpio-beeper is not set
 CONFIG_PACKAGE_kmod-gpio-button-hotplug=y
+# CONFIG_PACKAGE_kmod-gpio-latch is not set
 # CONFIG_PACKAGE_kmod-gpio-line-mux is not set
 # CONFIG_PACKAGE_kmod-gpio-nxp-74hc164 is not set
 # CONFIG_PACKAGE_kmod-gpio-pca953x is not set
@@ -3967,6 +3978,7 @@ CONFIG_PACKAGE_kmod-ipt-nat=y
 # CONFIG_PACKAGE_kmod-ipt-tee is not set
 # CONFIG_PACKAGE_kmod-ipt-tproxy is not set
 # CONFIG_PACKAGE_kmod-ipt-u32 is not set
+# CONFIG_PACKAGE_kmod-ipt-wgobfs is not set
 # CONFIG_PACKAGE_kmod-netatop is not set
 CONFIG_PACKAGE_kmod-nf-conntrack=y
 # CONFIG_PACKAGE_kmod-nf-conntrack-netlink is not set
@@ -4153,6 +4165,7 @@ CONFIG_PACKAGE_kmod-mii=m
 # Network Support
 #
 # CONFIG_PACKAGE_kmod-9pnet is not set
+# CONFIG_PACKAGE_kmod-amneziawg is not set
 # CONFIG_PACKAGE_kmod-appletalk is not set
 # CONFIG_PACKAGE_kmod-atm is not set
 # CONFIG_PACKAGE_kmod-batman-adv is not set
@@ -4311,6 +4324,7 @@ CONFIG_PACKAGE_kmod-sdhci-mt7620=y
 # PSE-PD / PoE support
 #
 # CONFIG_PACKAGE_kmod-pse-hasivo-hs104 is not set
+# CONFIG_PACKAGE_kmod-pse-icplus-ip804 is not set
 # CONFIG_PACKAGE_kmod-pse-pd is not set
 # CONFIG_PACKAGE_kmod-pse-pd692x0 is not set
 # CONFIG_PACKAGE_kmod-pse-regulator is not set
@@ -4331,6 +4345,7 @@ CONFIG_PACKAGE_kmod-sdhci-mt7620=y
 # CONFIG_PACKAGE_kmod-rtc-optee is not set
 # CONFIG_PACKAGE_kmod-rtc-pcf2123 is not set
 # CONFIG_PACKAGE_kmod-rtc-pcf2127 is not set
+# CONFIG_PACKAGE_kmod-rtc-pcf85363 is not set
 # CONFIG_PACKAGE_kmod-rtc-pcf8563 is not set
 # CONFIG_PACKAGE_kmod-rtc-r7301 is not set
 # CONFIG_PACKAGE_kmod-rtc-rs5c372a is not set
@@ -4372,6 +4387,8 @@ CONFIG_PACKAGE_kmod-sdhci-mt7620=y
 # CONFIG_PACKAGE_kmod-sound-soc-core is not set
 # CONFIG_PACKAGE_kmod-sound-soc-dmic is not set
 # CONFIG_PACKAGE_kmod-sound-soc-es8316 is not set
+# CONFIG_PACKAGE_kmod-sound-soc-es8328 is not set
+# CONFIG_PACKAGE_kmod-sound-soc-simple-amplifier is not set
 # CONFIG_PACKAGE_kmod-sound-soc-simple-card is not set
 # CONFIG_PACKAGE_kmod-sound-soc-spdif is not set
 # CONFIG_PACKAGE_kmod-sound-soc-wm8960 is not set
@@ -4894,7 +4911,6 @@ CONFIG_PACKAGE_luci-lib-fs=m
 # CONFIG_PACKAGE_python3-async-timeout is not set
 # CONFIG_PACKAGE_python3-asyncio is not set
 # CONFIG_PACKAGE_python3-attrs is not set
-# CONFIG_PACKAGE_python3-augeas is not set
 # CONFIG_PACKAGE_python3-automat is not set
 # CONFIG_PACKAGE_python3-awesomeversion is not set
 # CONFIG_PACKAGE_python3-awscli is not set
@@ -4928,6 +4944,7 @@ CONFIG_PACKAGE_luci-lib-fs=m
 # CONFIG_PACKAGE_python3-dateutil is not set
 # CONFIG_PACKAGE_python3-dbm is not set
 # CONFIG_PACKAGE_python3-dbus-fast is not set
+# CONFIG_PACKAGE_python3-dbussy is not set
 # CONFIG_PACKAGE_python3-decimal is not set
 # CONFIG_PACKAGE_python3-defusedxml is not set
 # CONFIG_PACKAGE_python3-dev is not set
@@ -4993,6 +5010,7 @@ CONFIG_PACKAGE_luci-lib-fs=m
 # CONFIG_PACKAGE_python3-markupsafe is not set
 # CONFIG_PACKAGE_python3-marshmallow is not set
 # CONFIG_PACKAGE_python3-maxminddb is not set
+# CONFIG_PACKAGE_python3-meshtastic is not set
 # CONFIG_PACKAGE_python3-msgpack is not set
 # CONFIG_PACKAGE_python3-multiprocessing is not set
 # CONFIG_PACKAGE_python3-ncurses is not set
@@ -5117,17 +5135,6 @@ CONFIG_PACKAGE_luci-lib-fs=m
 #
 # CONFIG_PACKAGE_ruby is not set
 # end of Ruby
-
-#
-# Rust
-#
-# CONFIG_PACKAGE_rust is not set
-
-#
-# Configuration options (for developers)
-#
-# end of Configuration options (for developers)
-# end of Rust
 
 #
 # Tcl
@@ -5715,7 +5722,6 @@ CONFIG_GNUTLS_PSK=y
 CONFIG_GNUTLS_ANON=y
 # CONFIG_GNUTLS_TPM is not set
 # CONFIG_GNUTLS_PKCS11 is not set
-# CONFIG_GNUTLS_EXT_LIBTASN1 is not set
 # end of Configuration
 
 # CONFIG_PACKAGE_libgnutls-dane is not set
@@ -5999,6 +6005,7 @@ CONFIG_PACKAGE_libcap=m
 # CONFIG_PACKAGE_libcap-ng is not set
 CONFIG_PACKAGE_libcares=m
 # CONFIG_PACKAGE_libcbor is not set
+# CONFIG_PACKAGE_libcec is not set
 # CONFIG_PACKAGE_libcgroup is not set
 # CONFIG_PACKAGE_libcharset is not set
 # CONFIG_PACKAGE_libcli is not set
@@ -6055,6 +6062,7 @@ CONFIG_LIBCURL_HTTP_AUTH=y
 # CONFIG_PACKAGE_libcurl-gnutls is not set
 CONFIG_PACKAGE_libdaemon=m
 # CONFIG_PACKAGE_libdaq3 is not set
+# CONFIG_PACKAGE_libdav1d is not set
 # CONFIG_PACKAGE_libdb47 is not set
 # CONFIG_PACKAGE_libdb47xx is not set
 CONFIG_PACKAGE_libdbus=m
@@ -6085,7 +6093,6 @@ CONFIG_PACKAGE_libexpat=m
 CONFIG_PACKAGE_libext2fs=m
 # CONFIG_PACKAGE_libextractor is not set
 # CONFIG_PACKAGE_libf2fs is not set
-# CONFIG_PACKAGE_libf2fs-selinux is not set
 # CONFIG_PACKAGE_libfaad2 is not set
 # CONFIG_PACKAGE_libfastjson is not set
 CONFIG_PACKAGE_libfdisk=m
@@ -6128,6 +6135,7 @@ CONFIG_FFMPEG_TLS_MBEDTLS=y
 #
 # External libraries
 #
+CONFIG_FFMPEG_LIBDAV1D=y
 CONFIG_FFMPEG_LIBOPUS=y
 # CONFIG_FFMPEG_LIBVORBIS is not set
 # CONFIG_FFMPEG_LIBVPX is not set
@@ -6156,6 +6164,7 @@ CONFIG_FFMPEG_ICONV=y
 # CONFIG_PACKAGE_libfido2 is not set
 # CONFIG_PACKAGE_libflac is not set
 # CONFIG_PACKAGE_libfmt is not set
+# CONFIG_PACKAGE_libfreeaptx is not set
 # CONFIG_PACKAGE_libfreetype is not set
 # CONFIG_PACKAGE_libfstrm is not set
 # CONFIG_PACKAGE_libftdi1 is not set
@@ -6210,6 +6219,7 @@ CONFIG_PACKAGE_libjson-c=y
 # CONFIG_PACKAGE_libkmod is not set
 # CONFIG_PACKAGE_libksba is not set
 # CONFIG_PACKAGE_liblcms2 is not set
+# CONFIG_PACKAGE_libldac is not set
 # CONFIG_PACKAGE_libldns is not set
 # CONFIG_PACKAGE_libleptonica is not set
 # CONFIG_PACKAGE_libllhttp is not set
@@ -6321,6 +6331,7 @@ CONFIG_PACKAGE_libpcre2=m
 # CONFIG_PACKAGE_libpcrecpp is not set
 # CONFIG_PACKAGE_libpcsclite is not set
 # CONFIG_PACKAGE_libpfring is not set
+# CONFIG_PACKAGE_libpipewire is not set
 # CONFIG_PACKAGE_libpkcs11-spy is not set
 # CONFIG_PACKAGE_libpkgconf is not set
 CONFIG_PACKAGE_libpng=m
@@ -6376,6 +6387,7 @@ CONFIG_LIBSODIUM_MINIMAL=y
 CONFIG_PACKAGE_libss=y
 # CONFIG_PACKAGE_libssh is not set
 # CONFIG_PACKAGE_libssh2 is not set
+# CONFIG_PACKAGE_libstd-rust is not set
 # CONFIG_PACKAGE_libstoken is not set
 # CONFIG_PACKAGE_libsyn123 is not set
 # CONFIG_PACKAGE_libsysrepo is not set
@@ -6419,6 +6431,7 @@ CONFIG_PACKAGE_libustream-mbedtls=y
 CONFIG_PACKAGE_libustream-openssl=m
 # CONFIG_PACKAGE_libustream-wolfssl is not set
 # CONFIG_PACKAGE_libutf8-range is not set
+# CONFIG_PACKAGE_libutf8proc is not set
 # CONFIG_PACKAGE_libutp is not set
 CONFIG_PACKAGE_libuuid=y
 CONFIG_PACKAGE_libuv=m
@@ -6639,6 +6652,7 @@ CONFIG_PACKAGE_luci-app-firewall=y
 # CONFIG_PACKAGE_luci-app-frps is not set
 # CONFIG_PACKAGE_luci-app-fwknopd is not set
 # CONFIG_PACKAGE_luci-app-gost is not set
+# CONFIG_PACKAGE_luci-app-gps is not set
 # CONFIG_PACKAGE_luci-app-guest-wifi is not set
 CONFIG_PACKAGE_luci-app-harbor-file-pro=m
 # CONFIG_PACKAGE_luci-app-hd-idle is not set
@@ -6681,6 +6695,7 @@ CONFIG_PACKAGE_luci-app-natflow=m
 # CONFIG_PACKAGE_luci-app-openclaw is not set
 # CONFIG_PACKAGE_luci-app-openlist is not set
 # CONFIG_PACKAGE_luci-app-openlist2 is not set
+# CONFIG_PACKAGE_luci-app-openthread is not set
 # CONFIG_PACKAGE_luci-app-openwisp is not set
 # CONFIG_PACKAGE_luci-app-p910nd is not set
 CONFIG_PACKAGE_luci-app-package-manager=y
@@ -6735,6 +6750,7 @@ CONFIG_PACKAGE_luci-app-tinyproxy=m
 # CONFIG_PACKAGE_luci-app-transmission is not set
 # CONFIG_PACKAGE_luci-app-travelmate is not set
 CONFIG_PACKAGE_luci-app-ttyd=m
+# CONFIG_PACKAGE_luci-app-uapi is not set
 # CONFIG_PACKAGE_luci-app-udpxy is not set
 # CONFIG_PACKAGE_luci-app-uhttpd is not set
 # CONFIG_PACKAGE_luci-app-unblockneteasemusic is not set
@@ -6806,6 +6822,7 @@ CONFIG_PACKAGE_luci-proto-ipv6=y
 # CONFIG_PACKAGE_luci-proto-nebula is not set
 # CONFIG_PACKAGE_luci-proto-openconnect is not set
 # CONFIG_PACKAGE_luci-proto-openfortivpn is not set
+# CONFIG_PACKAGE_luci-proto-openthread is not set
 # CONFIG_PACKAGE_luci-proto-openvpn is not set
 CONFIG_PACKAGE_luci-proto-ppp=y
 # CONFIG_PACKAGE_luci-proto-pppossh is not set
@@ -7530,20 +7547,28 @@ CONFIG_PACKAGE_luci-i18n-ttyd-zh-cn=m
 CONFIG_PACKAGE_luci-i18n-ttyd-zh-tw=m
 # CONFIG_PACKAGE_luci-i18n-vantage-aps-de is not set
 # CONFIG_PACKAGE_luci-i18n-vantage-aps-fa is not set
+# CONFIG_PACKAGE_luci-i18n-vantage-aps-pl is not set
 # CONFIG_PACKAGE_luci-i18n-vantage-aps-ru is not set
 CONFIG_PACKAGE_luci-i18n-vantage-aps-zh-cn=m
+CONFIG_PACKAGE_luci-i18n-vantage-aps-zh-tw=m
 # CONFIG_PACKAGE_luci-i18n-vantage-de is not set
 # CONFIG_PACKAGE_luci-i18n-vantage-fa is not set
+# CONFIG_PACKAGE_luci-i18n-vantage-pl is not set
 # CONFIG_PACKAGE_luci-i18n-vantage-ru is not set
 # CONFIG_PACKAGE_luci-i18n-vantage-tailscale-de is not set
 # CONFIG_PACKAGE_luci-i18n-vantage-tailscale-fa is not set
+# CONFIG_PACKAGE_luci-i18n-vantage-tailscale-pl is not set
 # CONFIG_PACKAGE_luci-i18n-vantage-tailscale-ru is not set
 CONFIG_PACKAGE_luci-i18n-vantage-tailscale-zh-cn=m
+CONFIG_PACKAGE_luci-i18n-vantage-tailscale-zh-tw=m
 # CONFIG_PACKAGE_luci-i18n-vantage-traffic-de is not set
 # CONFIG_PACKAGE_luci-i18n-vantage-traffic-fa is not set
+# CONFIG_PACKAGE_luci-i18n-vantage-traffic-pl is not set
 # CONFIG_PACKAGE_luci-i18n-vantage-traffic-ru is not set
 CONFIG_PACKAGE_luci-i18n-vantage-traffic-zh-cn=m
+CONFIG_PACKAGE_luci-i18n-vantage-traffic-zh-tw=m
 CONFIG_PACKAGE_luci-i18n-vantage-zh-cn=m
+CONFIG_PACKAGE_luci-i18n-vantage-zh-tw=m
 # CONFIG_PACKAGE_luci-i18n-vnstat2-ar is not set
 # CONFIG_PACKAGE_luci-i18n-vnstat2-bg is not set
 # CONFIG_PACKAGE_luci-i18n-vnstat2-bn is not set
@@ -7679,6 +7704,7 @@ CONFIG_PACKAGE_luci-i18n-wol-zh-tw=m
 # CONFIG_PACKAGE_exim-ldap is not set
 # CONFIG_PACKAGE_exim-openssl is not set
 # CONFIG_PACKAGE_fdm is not set
+# CONFIG_PACKAGE_gophish is not set
 # CONFIG_PACKAGE_greyfix is not set
 # CONFIG_PACKAGE_mailsend is not set
 # CONFIG_PACKAGE_mailsend-nossl is not set
@@ -7927,6 +7953,7 @@ CONFIG_PACKAGE_iptables-nft=y
 # CONFIG_PACKAGE_iptables-mod-tproxy is not set
 # CONFIG_PACKAGE_iptables-mod-trace is not set
 # CONFIG_PACKAGE_iptables-mod-u32 is not set
+# CONFIG_PACKAGE_iptables-mod-wgobfs is not set
 # CONFIG_PACKAGE_iptaccount is not set
 # CONFIG_PACKAGE_iptasn is not set
 
@@ -8092,6 +8119,7 @@ CONFIG_PACKAGE_knot-resolver_dnstap=y
 # CONFIG_PACKAGE_knot-tests is not set
 # CONFIG_PACKAGE_knot-zonecheck is not set
 # CONFIG_PACKAGE_ldns-examples is not set
+# CONFIG_PACKAGE_lease-sync is not set
 # CONFIG_PACKAGE_mdns-repeater is not set
 # CONFIG_PACKAGE_mdns-utils is not set
 # CONFIG_PACKAGE_mdnsd is not set
@@ -8103,7 +8131,6 @@ CONFIG_PACKAGE_knot-resolver_dnstap=y
 # CONFIG_PACKAGE_nsd-control-setup is not set
 # CONFIG_PACKAGE_nsd-nossl is not set
 # CONFIG_PACKAGE_ohybridproxy is not set
-# CONFIG_PACKAGE_overture is not set
 # CONFIG_PACKAGE_pdns is not set
 # CONFIG_PACKAGE_pdns-ixfrdist is not set
 # CONFIG_PACKAGE_pdns-recursor is not set
@@ -8471,6 +8498,7 @@ CONFIG_PACKAGE_wrtbwmon=y
 #
 # VPN
 #
+# CONFIG_PACKAGE_amneziawg-tools is not set
 # CONFIG_PACKAGE_chaosvpn is not set
 # CONFIG_PACKAGE_eoip is not set
 # CONFIG_PACKAGE_fastd is not set
@@ -8618,7 +8646,6 @@ CONFIG_PACKAGE_uhttpd-mod-ubus=y
 # CONFIG_PACKAGE_airmon-ng is not set
 # CONFIG_PACKAGE_alfred is not set
 # CONFIG_PACKAGE_batctl-default is not set
-# CONFIG_PACKAGE_batctl-full is not set
 # CONFIG_PACKAGE_batctl-tiny is not set
 # CONFIG_PACKAGE_dawn is not set
 # CONFIG_PACKAGE_dynapoint is not set
@@ -8662,6 +8689,7 @@ CONFIG_PACKAGE_hostapd-common=y
 # CONFIG_PACKAGE_wpa-supplicant is not set
 # CONFIG_WPA_RFKILL_SUPPORT is not set
 CONFIG_WPA_MSG_MIN_PRIORITY=3
+CONFIG_WPA_PRINTF_MIN_PRIORITY=3
 # CONFIG_WPA_WOLFSSL is not set
 CONFIG_DRIVER_11AC_SUPPORT=y
 CONFIG_DRIVER_11AX_SUPPORT=y
@@ -8998,6 +9026,7 @@ CONFIG_PACKAGE_socat=m
 CONFIG_PACKAGE_uclient-fetch=y
 # CONFIG_PACKAGE_udhcpsnoop is not set
 # CONFIG_PACKAGE_udphp-client is not set
+# CONFIG_PACKAGE_udpspeeder-simd is not set
 # CONFIG_PACKAGE_udptunnel is not set
 # CONFIG_PACKAGE_udpxy is not set
 # CONFIG_PACKAGE_ulogd is not set
@@ -9060,6 +9089,25 @@ CONFIG_PACKAGE_vnstati2=m
 # CONFIG_PACKAGE_owntone is not set
 # CONFIG_PACKAGE_pianod is not set
 # CONFIG_PACKAGE_pianod-client is not set
+# CONFIG_PACKAGE_pipewire is not set
+
+#
+# PipeWire feature selection
+#
+CONFIG_PIPEWIRE_ALSA=y
+CONFIG_PIPEWIRE_PULSE=y
+# CONFIG_PIPEWIRE_PULSE_TUNNEL is not set
+CONFIG_PIPEWIRE_UDEV=y
+# CONFIG_PIPEWIRE_DBUS is not set
+# CONFIG_PIPEWIRE_BLUETOOTH is not set
+# CONFIG_PIPEWIRE_RAOP is not set
+# CONFIG_PIPEWIRE_AVAHI is not set
+# CONFIG_PIPEWIRE_V4L2 is not set
+# CONFIG_PIPEWIRE_FFMPEG is not set
+# CONFIG_PIPEWIRE_SNDFILE is not set
+# end of PipeWire feature selection
+
+# CONFIG_PACKAGE_pipewire-tools is not set
 # CONFIG_PACKAGE_portaudio is not set
 # CONFIG_PACKAGE_pulseaudio-daemon is not set
 # CONFIG_PACKAGE_pulseaudio-daemon-avahi is not set
@@ -9090,6 +9138,13 @@ CONFIG_SNAPCAST_VORBIS=y
 # CONFIG_PACKAGE_squeezelite-full is not set
 # CONFIG_PACKAGE_ttymidi-sysex is not set
 # CONFIG_PACKAGE_upmpdcli is not set
+# CONFIG_PACKAGE_wireplumber is not set
+
+#
+# WirePlumber feature selection
+#
+CONFIG_WIREPLUMBER_TOOLS=y
+# end of WirePlumber feature selection
 # end of Sound
 
 #
@@ -9246,7 +9301,6 @@ CONFIG_PACKAGE_e2fsprogs=m
 # CONFIG_PACKAGE_exfat-fsck is not set
 # CONFIG_PACKAGE_exfat-mkfs is not set
 # CONFIG_PACKAGE_f2fs-tools is not set
-# CONFIG_PACKAGE_f2fs-tools-selinux is not set
 # CONFIG_PACKAGE_f2fsck is not set
 # CONFIG_PACKAGE_f2fsck-selinux is not set
 # CONFIG_PACKAGE_filefrag is not set
@@ -9257,7 +9311,6 @@ CONFIG_PACKAGE_e2fsprogs=m
 # CONFIG_PACKAGE_lf is not set
 # CONFIG_PACKAGE_lsattr is not set
 # CONFIG_PACKAGE_mkf2fs is not set
-# CONFIG_PACKAGE_mkf2fs-selinux is not set
 # CONFIG_PACKAGE_mkhfs is not set
 # CONFIG_PACKAGE_ncdu is not set
 # CONFIG_PACKAGE_nfs-utils is not set
@@ -9428,11 +9481,14 @@ CONFIG_PACKAGE_ttyd=m
 # CONFIG_PACKAGE_libselinux-getenforce is not set
 # CONFIG_PACKAGE_libselinux-getfilecon is not set
 # CONFIG_PACKAGE_libselinux-getpidcon is not set
+# CONFIG_PACKAGE_libselinux-getpidprevcon is not set
+# CONFIG_PACKAGE_libselinux-getpolicyload is not set
 # CONFIG_PACKAGE_libselinux-getsebool is not set
 # CONFIG_PACKAGE_libselinux-getseuser is not set
 # CONFIG_PACKAGE_libselinux-matchpathcon is not set
 # CONFIG_PACKAGE_libselinux-policyvers is not set
 # CONFIG_PACKAGE_libselinux-sefcontext_compile is not set
+# CONFIG_PACKAGE_libselinux-selabel_compare is not set
 # CONFIG_PACKAGE_libselinux-selabel_digest is not set
 # CONFIG_PACKAGE_libselinux-selabel_get_digests_all_partial_matches is not set
 # CONFIG_PACKAGE_libselinux-selabel_lookup is not set
@@ -9457,9 +9513,6 @@ CONFIG_PACKAGE_ttyd=m
 # CONFIG_PACKAGE_arp-whisper is not set
 # CONFIG_PACKAGE_at is not set
 # CONFIG_PACKAGE_atheepmgr is not set
-# CONFIG_PACKAGE_augeas is not set
-# CONFIG_PACKAGE_augeas-lenses is not set
-# CONFIG_PACKAGE_augeas-lenses-tests is not set
 # CONFIG_PACKAGE_base16384 is not set
 # CONFIG_PACKAGE_bc is not set
 # CONFIG_PACKAGE_bluelog is not set
@@ -9485,6 +9538,7 @@ CONFIG_PACKAGE_ttyd=m
 # CONFIG_PACKAGE_cal is not set
 # CONFIG_PACKAGE_canutils is not set
 # CONFIG_PACKAGE_catatonit is not set
+# CONFIG_PACKAGE_cec-client is not set
 # CONFIG_PACKAGE_cgroup-tools is not set
 # CONFIG_PACKAGE_checkpolicy is not set
 # CONFIG_PACKAGE_chkcon is not set
@@ -9673,6 +9727,7 @@ CONFIG_FWUPD_PLUGIN_MODEMMANAGER=y
 # CONFIG_PACKAGE_gammu is not set
 CONFIG_PACKAGE_gawk=m
 # CONFIG_PACKAGE_gddrescue is not set
+# CONFIG_PACKAGE_gdu is not set
 # CONFIG_PACKAGE_geo2txt is not set
 # CONFIG_PACKAGE_getopt is not set
 # CONFIG_PACKAGE_giflib-utils is not set
@@ -9869,6 +9924,7 @@ CONFIG_PACKAGE_openssl-util=m
 # CONFIG_PACKAGE_sexpect is not set
 # CONFIG_PACKAGE_shadow-utils is not set
 # CONFIG_PACKAGE_shared-mime-info is not set
+# CONFIG_PACKAGE_sinqtt is not set
 # CONFIG_PACKAGE_sipcalc is not set
 # CONFIG_PACKAGE_sispmctl is not set
 # CONFIG_PACKAGE_slide-switch is not set
@@ -9877,7 +9933,6 @@ CONFIG_PACKAGE_openssl-util=m
 CONFIG_PACKAGE_smartmontools=y
 CONFIG_PACKAGE_smartmontools-drivedb=y
 # CONFIG_PACKAGE_sms-tool is not set
-# CONFIG_PACKAGE_smstools3 is not set
 # CONFIG_PACKAGE_sockread is not set
 # CONFIG_PACKAGE_spi-tools is not set
 # CONFIG_PACKAGE_spidev-test is not set
@@ -10047,9 +10102,11 @@ CONFIG_PACKAGE_luci-app-wizard=m
 # Fast Forward Stacks
 #
 CONFIG_PACKAGE_kmod-natflow=y
+CONFIG_PACKAGE_kmod-natflow-dpi-lib=m
 CONFIG_PACKAGE_natflow-auth=m
 CONFIG_PACKAGE_natflow-boot=y
 # CONFIG_PACKAGE_natflow-dpi-reader is not set
+CONFIG_PACKAGE_natflow-dpi-usage=m
 CONFIG_PACKAGE_natflow-hostacl=m
 # end of Fast Forward Stacks
 
