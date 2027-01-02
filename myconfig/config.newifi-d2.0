@@ -415,7 +415,6 @@ CONFIG_DEFAULT_netifd=y
 CONFIG_DEFAULT_nftables=y
 CONFIG_DEFAULT_odhcp6c=y
 CONFIG_DEFAULT_odhcpd-ipv6only=y
-CONFIG_DEFAULT_ppp=y
 CONFIG_DEFAULT_ppp-mod-pppoe=y
 CONFIG_DEFAULT_swconfig=y
 CONFIG_DEFAULT_uci=y
@@ -5173,7 +5172,6 @@ CONFIG_PACKAGE_python3-decimal=m
 # CONFIG_PACKAGE_python3-idna is not set
 # CONFIG_PACKAGE_python3-ifaddr is not set
 # CONFIG_PACKAGE_python3-incremental is not set
-# CONFIG_PACKAGE_python3-influxdb is not set
 # CONFIG_PACKAGE_python3-iniconfig is not set
 # CONFIG_PACKAGE_python3-intelhex is not set
 # CONFIG_PACKAGE_python3-iperf3 is not set
@@ -6878,6 +6876,7 @@ CONFIG_PACKAGE_luci-app-ksmbd=m
 # CONFIG_PACKAGE_luci-app-lldpd is not set
 # CONFIG_PACKAGE_luci-app-lorawan-basicstation is not set
 # CONFIG_PACKAGE_luci-app-lucky is not set
+# CONFIG_PACKAGE_luci-app-minidlna is not set
 # CONFIG_PACKAGE_luci-app-modemband is not set
 # CONFIG_PACKAGE_luci-app-momo is not set
 # CONFIG_PACKAGE_luci-app-mosdns is not set
@@ -6998,6 +6997,7 @@ CONFIG_PACKAGE_luci-theme-bootstrap=m
 # CONFIG_PACKAGE_luci-theme-glass is not set
 # CONFIG_PACKAGE_luci-theme-ifit is not set
 # CONFIG_PACKAGE_luci-theme-liquid is not set
+# CONFIG_PACKAGE_luci-theme-lxinwrt is not set
 # CONFIG_PACKAGE_luci-theme-material is not set
 # CONFIG_PACKAGE_luci-theme-vantage is not set
 # CONFIG_PACKAGE_luci-theme-x-wrt is not set
@@ -7686,6 +7686,7 @@ CONFIG_PACKAGE_luci-lib-uqr=m
 # CONFIG_PACKAGE_luci-i18n-wol-zh-tw is not set
 # CONFIG_PACKAGE_luci-theme-maofan is not set
 # CONFIG_PACKAGE_maofan-data is not set
+# CONFIG_PACKAGE_maofan-screen is not set
 # end of LuCI
 
 #
@@ -7702,7 +7703,6 @@ CONFIG_PACKAGE_luci-lib-uqr=m
 # CONFIG_PACKAGE_exim-ldap is not set
 # CONFIG_PACKAGE_exim-openssl is not set
 # CONFIG_PACKAGE_fdm is not set
-# CONFIG_PACKAGE_gophish is not set
 # CONFIG_PACKAGE_greyfix is not set
 # CONFIG_PACKAGE_mailsend is not set
 # CONFIG_PACKAGE_mailsend-nossl is not set
@@ -7756,6 +7756,7 @@ CONFIG_PACKAGE_imagemagick=m
 # CONFIG_PACKAGE_libcamera-ipa-rpi-vc4 is not set
 # CONFIG_PACKAGE_libcamera-ipa-softisp is not set
 # CONFIG_PACKAGE_libcamera-v4l2 is not set
+# CONFIG_PACKAGE_minidlna is not set
 # CONFIG_PACKAGE_minisatip is not set
 # CONFIG_PACKAGE_motion-noffmpeg is not set
 # CONFIG_PACKAGE_onvif-simple-server is not set
@@ -9147,7 +9148,6 @@ CONFIG_WIREPLUMBER_TOOLS=y
 # CONFIG_PACKAGE_bigclown-control-tool is not set
 # CONFIG_PACKAGE_bigclown-firmware-tool is not set
 # CONFIG_PACKAGE_bigclown-gateway is not set
-# CONFIG_PACKAGE_bigclown-mqtt2influxdb is not set
 # end of BigClown
 
 #
@@ -9292,6 +9292,7 @@ CONFIG_PACKAGE_e2fsprogs=m
 CONFIG_PACKAGE_fuse-utils=m
 CONFIG_PACKAGE_fuse3-utils=m
 # CONFIG_PACKAGE_hfsfsck is not set
+# CONFIG_PACKAGE_iozone is not set
 # CONFIG_PACKAGE_lf is not set
 # CONFIG_PACKAGE_lsattr is not set
 # CONFIG_PACKAGE_mkf2fs is not set
@@ -9749,6 +9750,7 @@ CONFIG_PACKAGE_dbus=m
 # CONFIG_PACKAGE_evtest is not set
 # CONFIG_PACKAGE_extract is not set
 # CONFIG_PACKAGE_eza is not set
+# CONFIG_PACKAGE_fd is not set
 # CONFIG_PACKAGE_fdt-utils is not set
 # CONFIG_PACKAGE_file is not set
 # CONFIG_PACKAGE_filebrowser is not set
@@ -10284,4 +10286,4 @@ CONFIG_PACKAGE_urllogger=m
 # end of Font-Utils
 # end of Xorg
 
-CONFIG_OVERRIDE_PKGS="UnblockNeteaseMusic adguardhome brook chinadns-ng clashoo dae daed ddns-go ddnsto dns2socks dns2socks-rust dns2tcp filebrowser geo2txt geoview gn gost honk hysteria ipt2socks lua-neturl luci-app-adguardhome luci-app-advanced luci-app-aliddns luci-app-amlogic luci-app-argon-config luci-app-autosign luci-app-clashoo luci-app-daede luci-app-ddns-go luci-app-ddnsto luci-app-design-config luci-app-device-gateway luci-app-dnsfilter luci-app-dockerman luci-app-easymesh luci-app-fchomo luci-app-fileassistant luci-app-filebrowser luci-app-gost luci-app-guest-wifi luci-app-homeproxy luci-app-honk luci-app-istorex luci-app-lucky luci-app-maofan luci-app-momo luci-app-mosdns luci-app-netwizard luci-app-nikki luci-app-openclash luci-app-openclaw luci-app-openlist2 luci-app-partexp luci-app-passwall luci-app-passwall2 luci-app-quickfile luci-app-quickstart luci-app-shadowsocks-libev luci-app-smartdns luci-app-ssr-plus luci-app-store luci-app-subconverter luci-app-tower luci-app-unblockneteasemusic luci-app-vantage luci-app-vantage-aps luci-app-vantage-tailscale luci-app-vantage-traffic luci-lib-taskd luci-lib-xterm luci-theme-argon luci-theme-atmaterial_new luci-theme-carbon luci-theme-design luci-theme-glass luci-theme-ifit luci-theme-liquid luci-theme-maofan luci-theme-vantage lucky maofan-data maofan-stun mentohust microsocks mihomo momo mosdns naiveproxy nikki openlist2 quickfile quickstart redsocks2 shadow-tls shadowsocks-libev shadowsocks-rust shadowsocksr-libev simple-obfs sing-box smartdns ssocks taskd tower trojan trojan-go trojan-plus tuic-client ucl upx v2dat v2ray-core v2ray-geodata v2ray-plugin v2raya xray-core xray-plugin"
+CONFIG_OVERRIDE_PKGS="UnblockNeteaseMusic adguardhome brook chinadns-ng clashoo dae daed ddns-go ddnsto dns2socks dns2socks-rust dns2tcp filebrowser geo2txt geoview gn gost honk hysteria ipt2socks lua-neturl luci-app-adguardhome luci-app-advanced luci-app-aliddns luci-app-amlogic luci-app-argon-config luci-app-autosign luci-app-clashoo luci-app-daede luci-app-ddns-go luci-app-ddnsto luci-app-design-config luci-app-device-gateway luci-app-dnsfilter luci-app-dockerman luci-app-easymesh luci-app-fchomo luci-app-fileassistant luci-app-filebrowser luci-app-gost luci-app-guest-wifi luci-app-homeproxy luci-app-honk luci-app-istorex luci-app-lucky luci-app-maofan luci-app-momo luci-app-mosdns luci-app-netwizard luci-app-nikki luci-app-openclash luci-app-openclaw luci-app-openlist2 luci-app-partexp luci-app-passwall luci-app-passwall2 luci-app-quickfile luci-app-quickstart luci-app-shadowsocks-libev luci-app-smartdns luci-app-ssr-plus luci-app-store luci-app-subconverter luci-app-tower luci-app-unblockneteasemusic luci-app-vantage luci-app-vantage-aps luci-app-vantage-tailscale luci-app-vantage-traffic luci-lib-taskd luci-lib-xterm luci-theme-argon luci-theme-atmaterial_new luci-theme-carbon luci-theme-design luci-theme-glass luci-theme-ifit luci-theme-liquid luci-theme-lxinwrt luci-theme-maofan luci-theme-vantage lucky maofan-data maofan-screen maofan-stun mentohust microsocks mihomo momo mosdns naiveproxy nikki openlist2 quickfile quickstart redsocks2 shadow-tls shadowsocks-libev shadowsocks-rust shadowsocksr-libev simple-obfs sing-box smartdns ssocks taskd tower trojan trojan-go trojan-plus tuic-client ucl upx v2dat v2ray-core v2ray-geodata v2ray-plugin v2raya xray-core xray-plugin"
